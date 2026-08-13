@@ -13,7 +13,7 @@
 		</Word>
     <Word>
       <Key>ImageFilter</Key>
-      <Value>"Bilddateien | *.jpg; *.jpeg; *.jpe; *.jfif; *.png; *.gif; *.bmp; *.tif; *.tiff";</Value>
+      <Value>Bilddateien|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.gif;*.bmp;*.tif;*.tiff</Value>
     </Word>
     <Word>
       <Key>FinishedText</Key>
@@ -22,6 +22,10 @@
     <Word>
       <Key>FinishedTitle</Key>
       <Value>Einlesen abgeschlossen</Value>
+    </Word>
+    <Word>
+      <Key>ErrorTitle</Key>
+      <Value>Fehler</Value>
     </Word>
   </Words>
 </Language>

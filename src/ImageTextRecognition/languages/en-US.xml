@@ -13,7 +13,7 @@
 		</Word>
     <Word>
       <Key>ImageFilter</Key>
-      <Value>"Image files | *.jpg; *.jpeg; *.jpe; *.jfif; *.png; *.gif; *.bmp; *.tif; *.tiff";</Value>
+      <Value>Image files|*.jpg;*.jpeg;*.jpe;*.jfif;*.png;*.gif;*.bmp;*.tif;*.tiff</Value>
     </Word>
     <Word>
       <Key>FinishedText</Key>
@@ -22,6 +22,10 @@
     <Word>
       <Key>FinishedTitle</Key>
       <Value>Reading finished</Value>
+    </Word>
+    <Word>
+      <Key>ErrorTitle</Key>
+      <Value>Error</Value>
     </Word>
 	</Words>
 </Language>

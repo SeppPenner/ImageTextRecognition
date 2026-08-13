@@ -18,6 +18,7 @@ public interface IImageOcrReader
     /// Reads the text on the given image.
     /// </summary>
     /// <param name="fileName">The file name.</param>
+    /// <param name="languageIdentifier">The identifier of the language to read, e.g. de-DE.</param>
     /// <returns>The read <see cref="string"/>.</returns>
-    string ReadTextOnImage(string fileName);
+    string ReadTextOnImage(string fileName, string languageIdentifier);
 }

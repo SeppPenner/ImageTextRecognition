@@ -83,10 +83,11 @@ public partial class Main : Form
         }
 
         var fileNameText = this.language.GetWord("FileName");
+        var languageIdentifier = this.language.Identifier;
 
         foreach (var (key, _) in this.files)
         {
-            var text = this.ocrReader.ReadTextOnImage(key);
+            var text = this.ocrReader.ReadTextOnImage(key, languageIdentifier);
 
             this.UiThreadInvoke(
                 () =>
@@ -109,8 +110,19 @@ public partial class Main : Form
     /// <param name="e">The event args.</param>
     private void FileScanCompleted(object sender, RunWorkerCompletedEventArgs e)
     {
+        this.ButtonOpenImages.Enabled = true;
+
         if (this.language is null)
         {
+            return;
+        }
+
+        // The background worker catches everything that is thrown in RunFileScan and hands it
+        // over here, so without this check a failed scan would be reported as a success.
+        if (e.Error is not null)
+        {
+            var errorText = $"{e.Error.Message}{Environment.NewLine}{Environment.NewLine}{e.Error.StackTrace}";
+            MessageBox.Show(errorText, this.language.GetWord("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
 
@@ -173,7 +185,7 @@ public partial class Main : Form
     /// <param name="e">The event args.</param>
     private void ButtonOpenImagesClick(object sender, EventArgs e)
     {
-        var openFileDialog = new OpenFileDialog
+        using var openFileDialog = new OpenFileDialog
         {
             CheckFileExists = true,
             CheckPathExists = true,
@@ -195,6 +207,9 @@ public partial class Main : Form
             this.files.Add(fileName, string.Empty);
         }
 
+        // RunWorkerAsync throws as long as the worker is still busy, so the button stays
+        // disabled until FileScanCompleted has run.
+        this.ButtonOpenImages.Enabled = false;
         this.worker.RunWorkerAsync();
     }
 }
