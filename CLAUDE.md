@@ -46,7 +46,7 @@ dotnet build src/ImageTextRecognition.sln -c Release
 
 There are no tests, so there is no `dotnet test`.
 
-- Single target framework `net10.0-windows` in the one project, no multi-targeting.
+- Single target framework `net11.0-windows` in the one project, no multi-targeting.
   `RuntimeIdentifiers` is `win-x64`, the application is Windows only by nature.
 - All build properties live directly in `ImageTextRecognition.csproj`. There is **no**
   `Directory.Build.props` in this repository.
@@ -112,7 +112,7 @@ Do not silently "clean up" these, they are existing behaviour:
   means dropping the language pack and reworking `ImageOcrReader`.
 - **`System.Drawing.Common` must not be referenced.** The old IronOCR pulls a vulnerable version
   of it in transitively, which used to fail the build through `NuGetAudit`, so up to version
-  1.0.5.0 the package was pinned with a direct reference. On `net10.0-windows` NuGet prunes
+  1.0.5.0 the package was pinned with a direct reference. On `net11.0-windows` NuGet prunes
   packages that the framework itself provides, `System.Drawing.Common` and
   `Microsoft.Win32.SystemEvents` among them, so the vulnerable version never reaches the graph.
   A direct reference now fails restore with `NU1510 PackageReference will not be pruned`. The
