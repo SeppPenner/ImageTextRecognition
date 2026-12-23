@@ -16,11 +16,11 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="GitVersion.MsBuild" Version="6.8.2">
+        <PackageReference Include="GitVersion.MsBuild" Version="7.0.2">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="HaemmerElectronics.SeppPenner.Language" Version="1.1.8" />
+        <PackageReference Include="HaemmerElectronics.SeppPenner.Language" Version="1.1.9" />
         <!-- 2020.11.2 is the newest version of this package id, the language packs were discontinued. -->
         <PackageReference Include="IronOcr.Languages.German" Version="2020.11.2" />
     </ItemGroup>
